@@ -53,4 +53,4 @@ Markdown files with frontmatter fields: `title`, `layout`, `description`, `cover
 
 ## Deployment
 
-GitHub Actions workflow (`.github/workflows/deploy.yml`) deploys on push to `master` branch via SSH using Node.js 20.
+Deployment is manual. Follow DEPLOYMENT.md to publish the Dart build. Pushing to master does not deploy the site.

@@ -12,4 +12,4 @@ macOS 登录服务 com.dpswxz.blog 仅监听本机回环地址。局域网使用
 
 公网 Nginx 从 /var/www/dpblog 提供静态副本。更新本机后需另行同步构建目录内容至公网，并为新文章更新 /etc/nginx/sites-available/air-cloud 的路径列表。原配置备份为同目录 air-cloud.pre-blog-20261216。
 
-原 GitHub Actions 的发布目标仍为 /var/www/akari，独立于当前域名的手动部署。
+发布采用手动部署。推送到 master 仅更新仓库，不触发服务器部署。
