@@ -245,7 +245,7 @@ void main() {
     tween(label, {'opacity': 0, 'duration': .2, 'ease': 'expo.out'});
     Timer(const Duration(milliseconds: 200), () {
       label.innerText = t.tick.isOdd
-          ? '记录游戏价格、基岩版市场和家庭存储项目的开发过程'
+          ? '随手记录游戏数据工具与家庭网盘的折腾日常'
           : '欢迎来到 DP 的博客';
       tween(label, {'opacity': 1, 'duration': .3, 'ease': 'expo.out'});
       tween(bg, {

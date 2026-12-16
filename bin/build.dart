@@ -40,7 +40,7 @@ final posts = <Post>[];
 void render(Post? post) {
   final nav = {
     '/': '首页',
-    for (final p in posts) p.path: p.title.split(' · ').first,
+    for (final p in posts) p.path: esc((p.meta['nav'] ?? p.meta['title']).toString()),
   };
   final path = post?.path ?? '/';
   final links = nav.entries

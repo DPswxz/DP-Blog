@@ -14,7 +14,7 @@ const themeConfig: AkariThemeConfig = {
   baseThemeColor: '#ffffff',
   siteNotice: [
     '欢迎来到 DP 的博客',
-    '记录游戏价格、基岩版市场和家庭存储项目的开发过程',],
+    '随手记录游戏数据工具与家庭网盘的折腾日常',],
   trackers: {
     google: { // Google Analytics, optional
       use: false,
@@ -34,10 +34,11 @@ const themeConfig: AkariThemeConfig = {
     placeholder: 'Search',
   },
   footer: {
-    aboutMe: "我是 DP，喜欢做游戏数据工具，也在家里搭建自己的网盘。这里记录三个项目的设计和使用体验。",
+    aboutMe: "DP 的个人小站，随手记一点自己折腾的游戏数据工具和家里搭的网盘。",
     links: [
-      { text: 'GitHub', link: 'https://github.com/DPswxz' },
-      { text: 'VitePress', link: 'https://vitepress.dev' },
+      { text: 'GamePriceTrail', link: 'https://dpstools01.xin/' },
+      { text: '基岩版市场统计', link: 'https://dpswxz.com/bedrock/' },
+      { text: 'Air Cloud', link: 'https://dpswxz.com/cloud/' },
     ],
     copyRight: '©2026 DPs',
   },
