@@ -1,4 +1,4 @@
-name: Deploy Vitepress Theme Akari
+name: Deploy Dart Blog
 
 on:
   push:
@@ -12,27 +12,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-          cache: 'npm'
-
-      - name: Install dependencies
-        run: npm install
-
-      - name: Build VitePress
-        run: npm run docs:build
-
-      - name: Clean server directory
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USERNAME }}
-          password: ${{ secrets.SERVER_PASSWORD }}
-          script: |
-            mkdir -p /var/www/akari
-            rm -rf /var/www/akari/*
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart analyze bin web
+      - run: dart run bin/build.dart
 
       - name: Deploy to server
         uses: appleboy/scp-action@v0.1.7
@@ -40,6 +23,6 @@ jobs:
           host: ${{ secrets.SERVER_HOST }}
           username: ${{ secrets.SERVER_USERNAME }}
           password: ${{ secrets.SERVER_PASSWORD }}
-          source: "docs/.vitepress/dist/*"
+          source: "build/*"
           target: "/var/www/akari"
-          strip_components: 3
+          strip_components: 1

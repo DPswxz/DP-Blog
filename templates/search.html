@@ -1,0 +1,13 @@
+<dialog aria-label="搜索文章"><div class="search-overlay"><div class="search-dialog">
+<div class="search-input-wrapper"><mdui-icon-search class="search-input-icon"></mdui-icon-search>
+<input class="search-input" placeholder="搜索内容..." autocomplete="off" spellcheck="false" aria-label="搜索内容">
+<kbd class="search-kbd">ESC</kbd></div>
+<div class="search-results-container">
+<div class="search-empty-state"><span class="search-empty-hint">输入关键词开始搜索</span></div>
+<div class="search-results-list">{{results}}</div>
+<p class="search-no-results" hidden>没有找到相关文章</p></div>
+<div class="search-dialog-footer"><div class="search-footer-keys">
+<span class="search-footer-key-group"><kbd>↑</kbd><kbd>↓</kbd> 导航</span>
+<span class="search-footer-key-group"><kbd>↵</kbd> 确认</span>
+<span class="search-footer-key-group"><kbd>Ctrl</kbd>+<kbd>K</kbd> 切换</span>
+</div></div></div></div></dialog>

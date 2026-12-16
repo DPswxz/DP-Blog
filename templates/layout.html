@@ -1,0 +1,118 @@
+
+    <div id="app">
+<div class="background-image">
+</div>
+<mdui-layout>
+<mdui-top-app-bar class="top-app-bar" scroll-behavior="elevate" scroll-target=".layout-main" variant="small">
+<mdui-linear-progress class="loading-bar" max="0" value="0" style="opacity: 0;">
+</mdui-linear-progress>
+<mdui-button-icon class="menu-button" selected-icon="menu_open" name="" value="" type="button" variant="standard">
+<mdui-icon-menu>
+</mdui-icon-menu>
+<mdui-icon-menu-open slot="selected-icon" name="menu_open">
+</mdui-icon-menu-open>
+</mdui-button-icon>
+<mdui-top-app-bar-title>DP 的博客</mdui-top-app-bar-title>
+<mdui-button-icon class="search-trigger-btn" name="" value="" type="button" variant="standard">
+<mdui-icon-search>
+</mdui-icon-search>
+</mdui-button-icon>
+<div class="search-button">
+</div>
+<mdui-button-icon class="mode-button" selected-icon="dark_mode" name="" value="" type="button" variant="standard">
+<mdui-icon-light-mode--outlined>
+</mdui-icon-light-mode--outlined>
+<mdui-icon-dark-mode slot="selected-icon" name="dark_mode">
+</mdui-icon-dark-mode>
+</mdui-button-icon>
+</mdui-top-app-bar>
+<mdui-navigation-drawer class="mdui-navigation-drawer" placement="left" close-on-overlay-click close-on-esc>
+<div class="navigation-list">
+<mdui-list>{{nav}}</mdui-list>
+</div>
+</mdui-navigation-drawer>
+<mdui-layout-main class="layout-main">
+<div class="container-main-area">
+<div class="container-main">{{main}}</div>
+</div>
+<mdui-snackbar class="site-notice-snackbar-closed" placement="bottom" auto-close-delay="5000">3日内不再提醒</mdui-snackbar>
+<div class="site-notice-container">
+<div class="site-notice-text-container" style="display: flex; opacity: 1;">
+<div class="site-notice-text">欢迎来到 DP 的博客</div>
+</div>
+<div class="site-notice-background" style="display: flex; opacity: 1; ">
+<mdui-button-icon class="close-sitenotice" icon="mdui-icon-close" name="" value="" type="button" variant="standard">
+<mdui-icon-close>
+</mdui-icon-close>
+</mdui-button-icon>
+</div>
+</div>
+<footer>
+<div class="footer-container">
+<div class="divider">
+<svg aria-hidden="true" width="100%" height="8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<pattern id="a" width="91" height="8" patternUnits="userSpaceOnUse">
+<g>
+<path d="M114 4c-5.067 4.667-10.133 4.667-15.2 0S88.667-.667 83.6 4 73.467 8.667 68.4 4 58.267-.667 53.2 4 43.067 8.667 38 4 27.867-.667 22.8 4 12.667 8.667 7.6 4-2.533-.667-7.6 4s-10.133 4.667-15.2 0S-32.933-.667-38 4s-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0-10.133-4.667-15.2 0-10.133 4.667-15.2 0" stroke="rgb(var(--mdui-color-surface-variant))" stroke-linecap="square">
+</path>
+</g>
+</pattern>
+<rect width="100%" height="100%" fill="url(#a)">
+</rect>
+</svg>
+</div>
+<div class="self-intro-card-container">
+<div class="self-intro-card">
+<div class="about-me mdui-prose">
+<div class="about-me-contents">我是 DP，喜欢做游戏数据工具，也在家里搭建自己的网盘。这里记录三个项目的设计和使用体验。</div>
+</div>
+<div class="links mdui-prose">
+<p class="links-heading">友情链接</p>
+<p class="links-contents">
+<a href="https://github.com/DPswxz">GitHub</a>
+</p>
+<p class="links-contents">
+<a href="https://dart.dev">Dart</a>
+</p>
+</div>
+</div>
+<div class="site-information">
+<div class="copyright">©2026 DPs</div>
+<div class="poweredby">Powered by Dart</div>
+</div>
+<div class="footer-divider" style="width:95%;margin:8px auto;position:relative;">
+<mdui-divider>
+</mdui-divider>
+</div>
+<div class="theme-information">
+<a href="https://github.com/OasisAkari/vitepress-theme-akari">Theme: Akari by OasisAkari</a>
+</div>
+</div>
+</footer>
+</mdui-layout-main>
+</mdui-layout>
+<div class="layout-shadow">
+</div>
+<div class="fab-container akari-fab-integration" data-v-481b6d8e="" data-v-a3e8a04b="" style="bottom: 100px;">
+<div class="mobile-toc-fab" data-v-481b6d8e="" data-v-fb318d7d="">
+<mdui-fab class="toc-fab" icon="format-list-bulleted" variant="secondary" data-v-fb318d7d="" name="" value="" type="button" size="normal" style="transition-property: box-shadow, width, bottom, transform;">
+<mdui-icon-format-list-bulleted slot="icon" data-v-fb318d7d="">
+</mdui-icon-format-list-bulleted> Table of Contents</mdui-fab>
+</div>
+<div class="click-to-top" data-v-481b6d8e="">
+<mdui-fab icon="up" variant="secondary" aria-label="返回顶部" name="" value="" type="button" size="normal" style="transition-property: box-shadow, width, bottom, transform;">返回顶部 <mdui-icon-keyboard-arrow-up slot="icon" name="up">
+</mdui-icon-keyboard-arrow-up>
+</mdui-fab>
+</div>
+</div>
+<div class="toc-container" aria-hidden="false" data-v-481b6d8e="">{{toc}}
+</div>
+<div style="display:none;" class="mobile-toc-mask" data-v-c5b07975="">
+</div>
+<div style="display: none; right: 50px; bottom: 172px;" class="mobile-toc-floating" data-v-c5b07975="">
+<div class="mobile-toc-content" data-v-c5b07975="">
+<div class="toc-container mobile" aria-hidden="false" data-v-c5b07975="">{{toc}}
+</div>
+</div>
+</div>
+</div>

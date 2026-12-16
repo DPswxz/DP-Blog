@@ -1,130 +1,22 @@
-一个 Material You 风格的 VitePress 主题，基于 Vue3 + MDUI + GSAP 等构建。
+# DP 的博客
 
+Dart 生成静态 HTML，并将浏览器交互编译成 JavaScript。页面沿用 Akari 的样式、封面、MDUI Web Components 和 GSAP 动画。发布不依赖 Vue、VitePress 或 Node 服务。
 
-## 展示
+## 构建
 
-![](/assets/20240514185649.jpg)
+使用 Dart 3.8 或更新版本，在项目根目录执行以下命令。
 
-
-## 演示
-
-[vitepress-theme-akari.vercel.app](https://vitepress-theme-akari.vercel.app)
-
-[stray-soul.com](https://stray-soul.com)（我为自己做了一些定制，你也可以做属于你自己的！）
-
-## 使用方法
-
-克隆本仓库，安装依赖（`npm install`），然后进行一些配置：
-
-### config.ts
-
-我加了一些注释，你可以直接打开查看，应该很容易理解。（大概...）
-
-不过有些字段没有包含在内，以下是详细说明：
-
-#### 访问计数器
-
-```js
-const themeConfig: AkariThemeConfig = {
-    ...
-    viewsCounter: '',
-    ...
-}
-
+```sh
+dart pub get
+dart analyze bin web
+dart run bin/build.dart
+python3 -m http.server 4174 --bind 127.0.0.1 --directory build
 ```
 
-这只是一个简单的页面总访问量计数器链接，需要后端支持，所以默认隐藏。
+访问 http://127.0.0.1:4174/ 查看构建结果。正式发布见 DEPLOYMENT.md。
 
-你可以自行部署，参考代码在 `counter.py` 中。
-
-
-#### 备案
-
-```js
-const themeConfig: AkariThemeConfig = {
-    ...
-    footer: {
-        ...
-        beian:{
-            use: true,
-            gongan: {
-                icon: '',
-                link: '',
-                text: ''
-            },
-            icp: {
-                link: '',
-                text: ''
-            }
-        }
-        ...
-    }
-    ...
-}
-
-```
-
-如果你的服务器在中国大陆，这些选项可能会用到。:>
-
-### 文章
-
-```md
----
-...
-cc_license: true
-...
----
-```
-
-设置为 true 时，页面底部会显示 CC 许可证组件。显示文本可以在 `translation.ts` 中配置。
-
-
-## 运行与构建
-
-开发：`npm run docs:dev`
-
-构建：`npm run docs:build`
-
-预览构建产物：`npm run docs:preview`
-
-注意，执行构建时会自动运行 content-fixer.mjs 来补全文章中缺失的参数字段，因此无需手动添加 `color`、`color_dark`、`date`。
-
-
-## 国际化
-
-目前主题支持 `en-US` 和 `zh-CN` 语言，可在 `config.ts` 中配置。
-
-如果你想支持其他语言，欢迎提交 PR。
-
-
-## 常见问题
-
-### 为什么叫 Akari，不叫 MDxx？
-
-我加入了自己的风格，所以可能并不完全符合 MD3 的设计规范。而且我也想不出什么好名字...就这样吧。
-
-### 你的代码写得好烂...
-
-这是我第一个用 Vue 等技术栈构建的项目，所以...你懂的。不过欢迎提交 PR。
-
-### 动画好多 bug...
-
-我尽力了...抱歉。
-
-### 还有什么想说的吗？
-
-暂时没有了，就这样吧。
-
-## 参考
-
-[MDUI](https://mdui.org/)
-
-[GSAP](https://gsap.com/)
-
-[vitepress-blog-pure](https://github.com/airene/vitepress-blog-pure)
-
-[vitepress-blog-zaun](https://github.com/clark-cui/vitepress-blog-zaun)
-
-[vitepress-theme-trigger](https://github.com/laplacetw/vitepress-theme-trigger)
-
-[bsblog](https://github.com/bsdayo/blog)
+- docs 目录下每个 Markdown 文件对应一篇文章，index.md 保留作原版参考。文章头部填写 title、description、带时区的 date 和 categorys 列表。按时间倒序显示，日期使用北京时间。
+- bin/build.dart 读取文章，生成首页、正文、导航、搜索内容、目录和站点地图。
+- templates 保存布局和搜索框。web/main.dart 管理交互，web/motion.dart 管理过渡动画。web/akari.css 是原版样式快照，web/blog.css 负责适配。
+- web/material.min.js 是已打包的组件和动画库。仅在修改 web/material.js 或升级库时需要 npm ci 和 node_modules/.bin/esbuild web/material.js --bundle --minify --outfile=web/material.min.js。
+- docs/.vitepress 保留原始模板供视觉比对，Dart 构建不读取其中的 Vue 组件。

@@ -1,0 +1,37 @@
+.content-area{transform:translateY(-10px);opacity:1}
+.post-page-background{border-radius:1.75rem;opacity:1}
+.post-page-card-content,.post-page-content-area{opacity:1}
+h1.post-page-card-title{line-height:2.5rem;margin-top:10px;font-size:2.25rem;font-weight:400}
+#post-content h2{font-size:1.875rem;margin:1.875rem 0 1.125rem;font-weight:400;scroll-margin-top:90px}
+.compact h1.post-page-card-title{font-size:1.75rem;font-weight:500}
+.compact #post-content h2{font-size:1.5rem;margin:1rem 0 .625rem;font-weight:500}
+[hidden]{display:none!important}
+.click-to-top.shown,.mobile-toc-floating .toc-container{display:flex!important;opacity:1!important;pointer-events:auto!important;visibility:visible!important}
+.mobile-toc-floating{opacity:1!important}
+@media(max-width:1510px){body:has(#post-content) .mobile-toc-fab.shown{width:56px;opacity:1;pointer-events:auto;visibility:visible}}
+@media(min-width:1511px){.toc-container:has(.toc):not(.mobile){display:block;opacity:1}}
+dialog{border:0;background:none;padding:0;color:inherit}
+dialog::backdrop{background:none}
+dialog .search-overlay{
+  background:rgba(0,0,0,0);
+  -webkit-backdrop-filter:blur(0px);
+  backdrop-filter:blur(0px);
+  transition:background-color 240ms ease,backdrop-filter 240ms ease,-webkit-backdrop-filter 240ms ease;
+}
+dialog.search-active .search-overlay{
+  background:rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(4px);
+  backdrop-filter:blur(4px);
+  transition-duration:340ms;
+}
+dialog .search-dialog{opacity:0;transition:opacity 180ms ease}
+dialog.search-active .search-dialog{opacity:1;transition-duration:240ms}
+@media(prefers-reduced-motion:reduce){
+  dialog .search-overlay,dialog .search-dialog{transition:none!important}
+}
+dialog a{text-decoration:none;color:inherit;display:block}
+body:not(:has(.toc-list [data-anchor])) .mobile-toc-fab,
+.toc-container:not(:has([data-anchor])){display:none!important}
+@media(prefers-reduced-motion:reduce){.layout-main{scroll-behavior:auto}}
+.mobile-toc-fab:not(.shown),.click-to-top:not(.shown){display:none}
+@media(max-width:768px){.mobile-toc-floating{right:10px!important;max-width:90vw}.site-notice-text{max-width:calc(100vw - 100px)}}

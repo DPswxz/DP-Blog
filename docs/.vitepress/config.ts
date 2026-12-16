@@ -5,25 +5,16 @@ const themeConfig: AkariThemeConfig = {
   debugInfo: true,
   nav: [
     { text: '首页', link: '/index.html' },
-    { text: '五十音', link: '/gojuon.html' },
-    { text: '罗马音', link: '/romaji.html' },
-    { text: '日常寒暄', link: '/greetings.html' },
-    { text: '数字日期', link: '/counters.html' },
-    { text: '常用词汇', link: '/vocabulary.html' },
-    { text: '外来语', link: '/loanwords.html' },
-    { text: '语法', link: '/grammar.html' },
-    { text: '形容词', link: '/adjectives.html' },
-    { text: '助词', link: '/particles.html' },
-    { text: '动词语气', link: '/verbs.html' },
-    { text: '常用句型', link: '/sentences.html' },
-    { text: '敬语入门', link: '/keigo.html' },
+    { text: 'GamePriceTrail', link: '/gamepricetrail.html' },
+    { text: '基岩版市场统计', link: '/bedrockvault.html' },
+    { text: 'Air Cloud', link: '/aircloud.html' },
   ],
   hideFromHomeLayouts: ['home'],
   defaultColorsSet: ['#ac2b21', '#8e2fa8', '#285f9f', '#2e6c29', '#675f1a', '#2b6672'],
   baseThemeColor: '#ffffff',
   siteNotice: [
-    '欢迎来到日语学习网站',
-    '这里有五十音、语法、助词的详细讲解',],
+    '欢迎来到 DP 的博客',
+    '记录游戏价格、基岩版市场和家庭存储项目的开发过程',],
   trackers: {
     google: { // Google Analytics, optional
       use: false,
@@ -43,8 +34,9 @@ const themeConfig: AkariThemeConfig = {
     placeholder: 'Search',
   },
   footer: {
-    aboutMe: "这是一个专注于日语学习的网站，旨在提供清晰易懂的日语基础知识，包括五十音图、基础语法、助词用法以及动词变形等内容。希望能帮助到每一位日语初学者。",
+    aboutMe: "我是 DP，喜欢做游戏数据工具，也在家里搭建自己的网盘。这里记录三个项目的设计和使用体验。",
     links: [
+      { text: 'GitHub', link: 'https://github.com/DPswxz' },
       { text: 'VitePress', link: 'https://vitepress.dev' },
     ],
     copyRight: '©2026 DPs',
@@ -55,8 +47,10 @@ const themeConfig: AkariThemeConfig = {
 const defineConfig = { // Docs: https://vitepress.dev/reference/site-config
   
   lang: 'zh-CN', // Language, set to 'zh-CN' if you want to use Chinese
-  title: "日语学习",
-  description: "日语学习，五十音，语法，助词，动词语气",
+  title: "DP 的博客",
+  description: "游戏数据与家庭存储的开发记录",
+  assetsDir: 'blog-assets',
+  sitemap: { hostname: 'https://dpswxz.com' },
   cleanUrls: false,
   themeConfig: {
     ...themeConfig
@@ -85,9 +79,9 @@ const defineConfig = { // Docs: https://vitepress.dev/reference/site-config
 
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=20261021-2' }],
-    ['link', { rel: 'alternate icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png?v=20261021-2' }],
-    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png?v=20261021-2' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/blog-assets/favicon.svg?v=20261021-2' }],
+    ['link', { rel: 'alternate icon', type: 'image/png', sizes: '32x32', href: '/blog-assets/favicon-32.png?v=20261021-2' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/blog-assets/apple-touch-icon.png?v=20261021-2' }],
     [
       'link',
       { 'rel': 'preconnect', 'href': 'https://fonts.googleapis.com' }
