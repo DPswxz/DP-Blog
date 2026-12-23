@@ -206,6 +206,18 @@ void main() {
   );
   input.onInput.listen((_) => filter());
   final notice = q('.site-notice-container');
+  IntersectionObserver(
+    ((
+          JSArray<IntersectionObserverEntry> entries,
+          IntersectionObserver observer,
+        ) {
+          notice.classList.toggle(
+            'footer-visible',
+            entries.toDart.last.isIntersecting,
+          );
+        })
+        .toJS,
+  ).observe(q('footer'));
   final text = q('.site-notice-text-container');
   final bg = q('.site-notice-background');
   notice.toggleAttribute(
@@ -244,9 +256,7 @@ void main() {
     final label = q('.site-notice-text');
     tween(label, {'opacity': 0, 'duration': .2, 'ease': 'expo.out'});
     Timer(const Duration(milliseconds: 200), () {
-      label.innerText = t.tick.isOdd
-          ? '随手记录游戏数据工具与家庭网盘的折腾日常'
-          : '欢迎来到 DP 的博客';
+      label.innerText = t.tick.isOdd ? '随手记录游戏数据工具与家庭网盘的折腾日常' : '欢迎来到 DP 的博客';
       tween(label, {'opacity': 1, 'duration': .3, 'ease': 'expo.out'});
       tween(bg, {
         'width': text.offsetWidth + 50,

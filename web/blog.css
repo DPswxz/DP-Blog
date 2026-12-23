@@ -35,3 +35,26 @@ body:not(:has(.toc-list [data-anchor])) .mobile-toc-fab,
 @media(prefers-reduced-motion:reduce){.layout-main{scroll-behavior:auto}}
 .mobile-toc-fab:not(.shown),.click-to-top:not(.shown){display:none}
 @media(max-width:768px){.mobile-toc-floating{right:10px!important;max-width:90vw}.site-notice-text{max-width:calc(100vw - 100px)}}
+
+.layout-main { display:flex; flex-direction:column }
+.layout-main > * { flex-shrink:0 }
+.blog-footer {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:4px 16px;
+  margin:auto 2.5% 0;
+  padding:14px 12px max(16px,env(safe-area-inset-bottom));
+  border-top:1px solid rgb(var(--mdui-color-outline-variant));
+  color:rgb(var(--mdui-color-on-surface-variant));
+  font-size:14px;
+  line-height:1.6;
+}
+.blog-footer a { color:inherit; text-decoration:none }
+.blog-footer a:hover { text-decoration:underline }
+@media(max-width:550px){
+  .blog-footer a { flex-basis:100%; text-align:center }
+}
+.site-notice-container { transition: opacity 160ms ease, visibility 160ms }
+.site-notice-container.footer-visible { opacity:0; visibility:hidden; pointer-events:none }

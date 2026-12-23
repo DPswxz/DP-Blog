@@ -95,7 +95,10 @@ void render(Post? post) {
     '''<!doctype html><html lang="zh-CN"><head>
  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
  <title>${post?.title ?? '首页'} | DP 的博客</title><meta name="description" content="${esc(post?.meta['description'] ?? '游戏数据与家庭存储的开发记录')}">
- <link rel="icon" href="/blog-assets/favicon.svg">
+ <link rel="icon" type="image/png" sizes="16x16" href="/blog-assets/favicon-16.png?v=dp1">
+ <link rel="icon" type="image/png" sizes="32x32" href="/blog-assets/favicon-32.png?v=dp1">
+ <link rel="icon" type="image/svg+xml" sizes="any" href="/blog-assets/favicon.svg?v=dp1">
+ <link rel="apple-touch-icon" sizes="180x180" href="/blog-assets/apple-touch-icon.png?v=dp1">
  <link rel="stylesheet" href="/blog-assets/akari.css"><link rel="stylesheet" href="/blog-assets/blog.css">
  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400..600&display=swap">
  <script defer src="/blog-assets/material.min.js"></script><script defer src="/blog-assets/main.dart.js"></script></head>

@@ -80,9 +80,9 @@ const defineConfig = { // Docs: https://vitepress.dev/reference/site-config
 
 
   head: [
-    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/blog-assets/favicon.svg?v=20261021-2' }],
-    ['link', { rel: 'alternate icon', type: 'image/png', sizes: '32x32', href: '/blog-assets/favicon-32.png?v=20261021-2' }],
-    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/blog-assets/apple-touch-icon.png?v=20261021-2' }],
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: '/blog-assets/favicon.svg?v=dp1' }],
+    ['link', { rel: 'alternate icon', type: 'image/png', sizes: '32x32', href: '/blog-assets/favicon-32.png?v=dp1' }],
+    ['link', { rel: 'apple-touch-icon', sizes: '180x180', href: '/blog-assets/apple-touch-icon.png?v=dp1' }],
     [
       'link',
       { 'rel': 'preconnect', 'href': 'https://fonts.googleapis.com' }
